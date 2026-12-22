@@ -40,8 +40,9 @@
 
     body {
       margin: 0;
-      font-family: 'Inter', system-ui, sans-serif;
-      line-height: 1.8;
+      font-family: ui-sans-serif, -apple-system, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
       background: var(--color-bg);
       color: var(--color-text);
       transition: background 0.3s, color 0.3s;
@@ -88,7 +89,7 @@
 
     p {
       margin-bottom: 1em;
-      letter-spacing: 0.025em;
+      letter-spacing: normal;
     }
 
     a {
@@ -165,16 +166,43 @@
       transform: translateX(-100%);
     }
 
+    /* Side tabs */
+    .layout { display: flex; justify-content: center; gap: 56px; max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+    .layout .container { flex: 1 1 auto; min-width: 0; margin: 0; }
+    .side { flex: 0 0 170px; position: sticky; top: 0; align-self: flex-start; padding: 48px 0; }
+    .side a { display: block; padding: 3px 0; color: #68758a; text-decoration: none; }
+    html.dark .side a { color: #9aa5b8; }
+    .side a:hover, .side a.on, html.dark .side a:hover, html.dark .side a.on { color: var(--color-heading); }
+    .side .site { font-weight: 700; margin-bottom: 12px; }
+    .side p { margin: 42px 0 10px; font-size: 0.75em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-heading); }
+    @media only screen and (max-width: 860px) {
+      .layout { display: block; padding: 0; }
+      .layout .container { margin: 0 auto; }
+      .side { position: static; display: flex; flex-wrap: wrap; gap: 0 18px; max-width: 760px; margin: 0 auto; padding: 24px 20px 0; }
+      .side .site { flex-basis: 100%; margin-bottom: 4px; }
+      .side p { display: none; }
+    }
+
     /* Mobile responsiveness */
     @media only screen and (max-width: 600px) {
       h1 { font-size: 1.6rem; }
       h2 { font-size: 1.2rem; }
       .container { padding: 30px 15px; }
+      .side { padding: 24px 15px 0; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="layout">
+  <nav class="side" aria-label="Sections">
+    <a class="site" href="/">annissa.xyz</a>
+    <a href="#about">About</a>
+    <a href="#thinking">Thinking</a>
+    <a href="#press">Press</a>
+    <p>Find me on</p>
+    <a href="https://x.com/sasa_etc">X/Twitter</a>
+  </nav>
+  <div class="container" id="about">
     <header>
       <h1>Annissa Poon</h1>
       <div id="color-mode-switch">
@@ -203,7 +231,7 @@
 
     <p>Outside of tech, I built a <a href="https://www.instagram.com/fwob.ams/">1,000-member in-person community</a> that helps ambitious people make real-life friends.</p>
 
-    <h3>Thinking</h3>
+    <h3 id="thinking">Thinking</h3>
     <ul>
       <li><a href="https://quip.com/iTy2Aawj7AEg/Mental-Health-Is-Doing-Great-Unless-You-Count-All-The-People-It-Doesnt-Work-For">Against the Therapy Monopoly</a></li>
       <li><a href="https://quip.com/V9L9AZAIUaoE/Nations-and-Experiments">Nations and Experiments</a></li>
@@ -212,7 +240,7 @@
       <li><a href="https://quip.com/BprkAIRM3Dbf/Discussion-Club-132">On Sweden</a></li>
     </ul>
 
-    <h3>Press</h3>
+    <h3 id="press">Press</h3>
     <ul>
       <li><a href="https://www.forbes.com/sites/cathyhackl/2021/06/24/more-than-a-trend-entering-the-metaverse-will-become-a-necessity-for-brands/">Forbes</a>: Feature on WHALE community and digital asset leadership</li>
       <li><a href="https://uk.finance.yahoo.com/news/consensus-2021-welcome-metaverse-153754419.html">Yahoo Finance</a>: Interview on social tokens and community economics</li>
@@ -225,6 +253,8 @@
     <ul>
       <li>Twitter: <a href="https://x.com/sasa_etc">@sasa_etc</a></li>
     </ul>
+  </div>
+
   </div>
 
   <script>
@@ -263,6 +293,14 @@
       }
     };
     checkColorScheme();
+
+    const tabs = document.querySelectorAll('.side a[href^="#"]');
+    const markTab = () => {
+      const current = location.hash || '#about';
+      tabs.forEach(t => t.classList.toggle('on', t.getAttribute('href') === current));
+    };
+    window.addEventListener('hashchange', markTab);
+    markTab();
   </script>
 </body>
 </html>
